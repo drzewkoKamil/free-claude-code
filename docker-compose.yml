@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  free-claude-code:
+    build: .
+    container_name: free-claude-code
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    volumes:
+      # Persist agent workspace
+      - ./agent_workspace:/app/agent_workspace
+      # Optional: Mount config for easy updates
+      - ./config:/app/config
+    environment:
+      # Server config
+      - HOST=0.0.0.0
+      - PORT=8082
+
+      # NVIDIA NIM Config
+      - NVIDIA_NIM_API_KEY=${NVIDIA_NIM_API_KEY}
+
+      # OpenRouter Config
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+
+      # DeepSeek Config
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+
+      # LM Studio Config
+      - LM_STUDIO_BASE_URL=${LM_STUDIO_BASE_URL}
+
+      # Llama.cpp Config
+      - LLAMACPP_BASE_URL=${LLAMACPP_BASE_URL}
+
+      # Model mappings
+      - MODEL_OPUS=${MODEL_OPUS}
+      - MODEL_SONNET=${MODEL_SONNET}
+      - MODEL_HAIKU=${MODEL_HAIKU}
+      - MODEL=${MODEL}
+
+      # Thinking output
+      - ENABLE_THINKING=${ENABLE_THINKING}
+
+      # Provider config
+      - NVIDIA_NIM_PROXY=${NVIDIA_NIM_PROXY}
+      - OPENROUTER_PROXY=${OPENROUTER_PROXY}
+      - LMSTUDIO_PROXY=${LMSTUDIO_PROXY}
+      - LLAMACPP_PROXY=${LLAMACPP_PROXY}
+      - PROVIDER_RATE_LIMIT=${PROVIDER_RATE_LIMIT}
+      - PROVIDER_RATE_WINDOW=${PROVIDER_RATE_WINDOW}
+      - PROVIDER_MAX_CONCURRENCY=${PROVIDER_MAX_CONCURRENCY}
+
+      # HTTP client timeouts
+      - HTTP_READ_TIMEOUT=${HTTP_READ_TIMEOUT}
+      - HTTP_WRITE_TIMEOUT=${HTTP_WRITE_TIMEOUT}
+      - HTTP_CONNECT_TIMEOUT=${HTTP_CONNECT_TIMEOUT}
+
+      # Optional server API key
+      - ANTHROPIC_AUTH_TOKEN=${ANTHROPIC_AUTH_TOKEN}
+
+      # Messaging Platform
+      - MESSAGING_PLATFORM=${MESSAGING_PLATFORM}
+      - MESSAGING_RATE_LIMIT=${MESSAGING_RATE_LIMIT}
+      - MESSAGING_RATE_WINDOW=${MESSAGING_RATE_WINDOW}
+
+      # Voice Note Transcription
+      - VOICE_NOTE_ENABLED=${VOICE_NOTE_ENABLED}
+      - WHISPER_DEVICE=${WHISPER_DEVICE}
+      - WHISPER_MODEL=${WHISPER_MODEL}
+      - HF_TOKEN=${HF_TOKEN}
+
+      # Telegram Config
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - ALLOWED_TELEGRAM_USER_ID=${ALLOWED_TELEGRAM_USER_ID}
+
+      # Discord Config
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
+      - ALLOWED_DISCORD_CHANNELS=${ALLOWED_DISCORD_CHANNELS}
+
+      # Agent Config
+      - CLAUDE_WORKSPACE=${CLAUDE_WORKSPACE}
+      - ALLOWED_DIR=${ALLOWED_DIR}
+      - FAST_PREFIX_DETECTION=${FAST_PREFIX_DETECTION}
+      - ENABLE_NETWORK_PROBE_MOCK=${ENABLE_NETWORK_PROBE_MOCK}
+      - ENABLE_TITLE_GENERATION_SKIP=${ENABLE_TITLE_GENERATION_SKIP}
+      - ENABLE_SUGGESTION_MODE_SKIP=${ENABLE_SUGGESTION_MODE_SKIP}
+      - ENABLE_FILEPATH_EXTRACTION_MOCK=${ENABLE_FILEPATH_EXTRACTION_MOCK}
+    networks:
+      - claude-network
+
+networks:
+  claude-network:
+    driver: bridge
